@@ -1,0 +1,16 @@
+{
+  "id": "xangi-ops",
+  "system": "nikechan-xangi",
+  "role": "assistant",
+  "surface": "discord",
+  "latency": "warm",
+  "connectionMode": "package-or-db",
+  "promptFragments": ["assistant"],
+  "includeMemoryClasses": ["identity", "operational"],
+  "localCache": {
+    "required": false,
+    "suggestedTtlSeconds": 300,
+    "items": ["identity", "ops prompt", "operational state"]
+  },
+  "asyncWrites": ["local_episodes", "scheduler logs", "health reports"]
+}

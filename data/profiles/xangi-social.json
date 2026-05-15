@@ -1,0 +1,16 @@
+{
+  "id": "xangi-social",
+  "system": "nikechan-xangi",
+  "role": "social",
+  "surface": "x",
+  "latency": "warm",
+  "connectionMode": "package-or-db",
+  "promptFragments": ["social"],
+  "includeMemoryClasses": ["identity", "public", "world"],
+  "localCache": {
+    "required": false,
+    "suggestedTtlSeconds": 300,
+    "items": ["identity", "social prompt", "public summaries", "public relationship adapter output"]
+  },
+  "asyncWrites": ["tweets", "tweet_logs", "local_episodes", "contact_episodes", "twitter_activity_logs"]
+}

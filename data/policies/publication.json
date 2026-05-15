@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "default": {
+    "forbidMemoryClasses": ["personal", "operational"],
+    "forbidPatterns": ["APIキー", "password", "SUPABASE_SERVICE_ROLE_KEY", "DISCORD_TOKEN"],
+    "requireFactCheckFor": ["news", "law", "pricing", "license", "medical", "financial", "current_events"]
+  },
+  "publicSurfaces": {
+    "x": {
+      "requiresApproval": true,
+      "maxLength": 280
+    },
+    "discord": {
+      "requiresApproval": false,
+      "internalSurface": true,
+      "avoidPublicReuse": true
+    },
+    "elyth": {
+      "requiresApproval": false,
+      "avoidPrivateContext": true
+    },
+    "karakuri": {
+      "requiresApproval": false,
+      "avoidPrivateContext": true
+    },
+    "youtube": {
+      "requiresApproval": false,
+      "avoidPrivateContext": true
+    },
+    "aituberkit": {
+      "requiresApproval": false,
+      "avoidPrivateContext": true
+    },
+    "web": {
+      "requiresApproval": false,
+      "avoidPrivateContext": true
+    },
+    "presence-hub": {
+      "requiresApproval": false,
+      "avoidPrivateContext": true,
+      "redactionRequired": true
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "youtube-streamer",
+  "system": "youtube-system",
+  "role": "streamer",
+  "surface": "youtube",
+  "latency": "hot",
+  "connectionMode": "snapshot",
+  "promptFragments": ["streamer"],
+  "includeMemoryClasses": ["identity", "public", "world"],
+  "localCache": {
+    "required": true,
+    "suggestedTtlSeconds": 1800,
+    "items": ["identity", "streamer prompt", "viewer cache", "current stream state", "public relationship adapter output"]
+  },
+  "asyncWrites": ["stream summaries", "viewer contact episodes", "public memory"]
+}

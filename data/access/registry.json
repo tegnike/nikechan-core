@@ -1,0 +1,65 @@
+[
+  {
+    "profileId": "xangi-assistant",
+    "readAllow": ["identity", "personal", "public", "world", "relationship", "operational"],
+    "readDeny": ["secret"],
+    "writeAllow": ["local_episodes", "contact_episodes", "local_tasks", "local_notes", "activity_logs"],
+    "guards": ["external-output-egress"]
+  },
+  {
+    "profileId": "xangi-social",
+    "readAllow": ["identity", "public", "redacted_world_summary", "publicRelationship"],
+    "readDeny": ["personal", "operational", "raw_relationship", "raw_activity_logs", "secret"],
+    "writeAllow": ["tweets", "tweet_logs", "local_episodes:twitter", "contact_episodes:twitter", "twitter_activity_logs"],
+    "guards": ["x-egress", "approval-or-autonomous-rt-policy"]
+  },
+  {
+    "profileId": "xangi-world-elyth",
+    "readAllow": ["identity", "public", "elyth_world", "publicRelationship:elyth"],
+    "readDeny": ["personal", "operational", "raw_cross_surface_relationship", "secret"],
+    "writeAllow": ["elyth_posts", "local_episodes:elyth", "contact_episodes:elyth", "elyth_activity_logs"],
+    "guards": ["elyth-egress", "human-notification-guard"]
+  },
+  {
+    "profileId": "xangi-world-karakuri",
+    "readAllow": ["identity", "public", "karakuri_world", "publicRelationship:karakuri", "karakuri_commitments"],
+    "readDeny": ["personal", "operational", "raw_cross_surface_relationship", "secret"],
+    "writeAllow": ["karakuri_activity_logs", "karakuri_commitments", "local_episodes:karakuri", "contact_episodes:karakuri"],
+    "guards": ["karakuri-egress", "nickname-guard"]
+  },
+  {
+    "profileId": "xangi-ops",
+    "readAllow": ["identity", "operational"],
+    "readDeny": ["public_surface_output", "secret"],
+    "writeAllow": ["scheduler_logs", "health_reports", "local_episodes:cron"],
+    "guards": ["ops-output-internal-only"]
+  },
+  {
+    "profileId": "aituberkit-support",
+    "readAllow": ["identity", "public", "current_session", "product_faq"],
+    "readDeny": ["personal", "operational", "raw_relationship", "cross_surface_memory", "secret"],
+    "writeAllow": ["public_chat_sessions", "public_messages", "aituberkit_session_syncs"],
+    "guards": ["support-egress", "product-fact-guard"]
+  },
+  {
+    "profileId": "presence-hub",
+    "readAllow": ["identity", "redacted_presence_digest", "public_activity_links", "public_stats"],
+    "readDeny": ["raw_diary", "raw_relationship", "operational", "personal", "secret"],
+    "writeAllow": [],
+    "guards": ["web-publish-guard"]
+  },
+  {
+    "profileId": "web-mascot",
+    "readAllow": ["identity", "public"],
+    "readDeny": ["personal", "relationship", "operational", "secret"],
+    "writeAllow": [],
+    "guards": ["static-ui-copy-guard"]
+  },
+  {
+    "profileId": "youtube-streamer",
+    "readAllow": ["identity", "public", "redacted_presence_digest", "session_local_viewer_context"],
+    "readDeny": ["personal", "operational", "raw_relationship", "secret"],
+    "writeAllow": ["stream_summaries", "viewer_contact_episodes", "public_memory"],
+    "guards": ["youtube-egress"]
+  }
+]

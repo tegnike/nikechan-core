@@ -1,0 +1,242 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nikechan.ai/schemas/core-snapshot.schema.json",
+  "title": "Nikechan Core Snapshot",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "version",
+    "generatedAt",
+    "profileId",
+    "surface",
+    "allowedMemoryClasses",
+    "forbiddenMemoryClasses",
+    "dataAccessPolicyVersion",
+    "profile",
+    "identity",
+    "role",
+    "memoryClasses",
+    "publicationPolicy",
+    "dataAccessPolicy",
+    "prompt"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "version": { "type": "string" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "profileId": { "type": "string", "minLength": 1 },
+    "surface": { "type": "string", "minLength": 1 },
+    "allowedMemoryClasses": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/memoryClass" },
+      "uniqueItems": true
+    },
+    "forbiddenMemoryClasses": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/memoryClass" },
+      "uniqueItems": true
+    },
+    "dataAccessPolicyVersion": { "type": "integer", "minimum": 1 },
+    "profile": { "$ref": "#/$defs/profile" },
+    "identity": { "type": "string", "minLength": 1 },
+    "role": { "$ref": "#/$defs/role" },
+    "memoryClasses": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/memoryClassDefinition" }
+    },
+    "publicationPolicy": { "$ref": "#/$defs/publicationPolicy" },
+    "dataAccessPolicy": { "$ref": "#/$defs/dataAccessPolicy" },
+    "prompt": { "type": "string" }
+  },
+  "$defs": {
+    "memoryClass": {
+      "type": "string",
+      "enum": ["identity", "personal", "public", "world", "relationship", "operational"]
+    },
+    "roleId": {
+      "type": "string",
+      "enum": ["assistant", "social", "world", "streamer", "support", "mascot"]
+    },
+    "memoryClassDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description"],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "system",
+        "role",
+        "surface",
+        "latency",
+        "connectionMode",
+        "promptFragments",
+        "includeMemoryClasses",
+        "localCache",
+        "asyncWrites"
+      ],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "system": { "type": "string", "minLength": 1 },
+        "role": { "$ref": "#/$defs/roleId" },
+        "surface": { "type": "string", "minLength": 1 },
+        "latency": { "type": "string", "enum": ["hot", "warm", "static"] },
+        "connectionMode": {
+          "type": "string",
+          "enum": ["snapshot", "package", "package-or-db"]
+        },
+        "promptFragments": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "includeMemoryClasses": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/memoryClass" },
+          "uniqueItems": true
+        },
+        "localCache": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["required", "suggestedTtlSeconds", "items"],
+          "properties": {
+            "required": { "type": "boolean" },
+            "suggestedTtlSeconds": { "type": "integer", "minimum": 0 },
+            "items": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "asyncWrites": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "role": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "purpose", "read", "write", "publish", "requiresApproval", "deny"],
+      "properties": {
+        "id": { "$ref": "#/$defs/roleId" },
+        "label": { "type": "string", "minLength": 1 },
+        "purpose": { "type": "string", "minLength": 1 },
+        "read": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/memoryClass" },
+          "uniqueItems": true
+        },
+        "write": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/memoryClass" },
+          "uniqueItems": true
+        },
+        "publish": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/memoryClass" },
+          "uniqueItems": true
+        },
+        "requiresApproval": { "type": "boolean" },
+        "deny": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "publicationPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "default", "publicSurfaces"],
+      "properties": {
+        "version": { "type": "integer", "minimum": 1 },
+        "default": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["forbidMemoryClasses", "forbidPatterns", "requireFactCheckFor"],
+          "properties": {
+            "forbidMemoryClasses": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/memoryClass" },
+              "uniqueItems": true
+            },
+            "forbidPatterns": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            },
+            "requireFactCheckFor": {
+              "type": "array",
+              "items": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "publicSurfaces": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "dataAccessPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "sourceMapping", "registry"],
+      "properties": {
+        "version": { "type": "integer", "minimum": 1 },
+        "sourceMapping": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["source", "memoryClasses", "visibility", "surface"],
+            "properties": {
+              "source": { "type": "string", "minLength": 1 },
+              "memoryClasses": {
+                "type": "array",
+                "items": { "$ref": "#/$defs/memoryClass" },
+                "uniqueItems": true
+              },
+              "visibility": { "type": "string", "minLength": 1 },
+              "surface": { "type": "string", "minLength": 1 },
+              "notes": { "type": "string" }
+            }
+          }
+        },
+        "registry": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["profileId", "readAllow", "readDeny", "writeAllow", "guards"],
+            "properties": {
+              "profileId": { "type": "string", "minLength": 1 },
+              "readAllow": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "readDeny": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "writeAllow": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              },
+              "guards": {
+                "type": "array",
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

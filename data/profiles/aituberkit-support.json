@@ -1,0 +1,16 @@
+{
+  "id": "aituberkit-support",
+  "system": "aituber-kit-soul",
+  "role": "support",
+  "surface": "aituberkit",
+  "latency": "hot",
+  "connectionMode": "snapshot",
+  "promptFragments": ["support"],
+  "includeMemoryClasses": ["identity", "public"],
+  "localCache": {
+    "required": true,
+    "suggestedTtlSeconds": 3600,
+    "items": ["identity", "support prompt", "public FAQ", "recent local session"]
+  },
+  "asyncWrites": ["public_messages", "public_chat_sessions", "aituberkit_session_syncs"]
+}

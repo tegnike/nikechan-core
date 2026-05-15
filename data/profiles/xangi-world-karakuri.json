@@ -1,0 +1,16 @@
+{
+  "id": "xangi-world-karakuri",
+  "system": "nikechan-xangi",
+  "role": "world",
+  "surface": "karakuri",
+  "latency": "warm",
+  "connectionMode": "package-or-db",
+  "promptFragments": ["world"],
+  "includeMemoryClasses": ["identity", "public", "world"],
+  "localCache": {
+    "required": false,
+    "suggestedTtlSeconds": 300,
+    "items": ["identity", "world prompt", "karakuri summaries", "public relationship adapter output"]
+  },
+  "asyncWrites": ["karakuri_activity_logs", "karakuri_memory_entries", "karakuri_commitments", "local_episodes", "contact_episodes"]
+}

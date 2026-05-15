@@ -1,0 +1,17 @@
+{
+  "id": "web-mascot",
+  "system": "web-app-system",
+  "role": "mascot",
+  "surface": "web",
+  "latency": "static",
+  "connectionMode": "snapshot",
+  "promptFragments": ["mascot"],
+  "includeMemoryClasses": ["identity", "public"],
+  "localCache": {
+    "required": true,
+    "suggestedTtlSeconds": 86400,
+    "items": ["identity", "mascot prompt", "safe UI copy rules"]
+  },
+  "asyncWrites": []
+}
+

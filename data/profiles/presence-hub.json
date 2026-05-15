@@ -1,0 +1,16 @@
+{
+  "id": "presence-hub",
+  "system": "presence-hub",
+  "role": "mascot",
+  "surface": "presence-hub",
+  "latency": "static",
+  "connectionMode": "snapshot",
+  "promptFragments": ["mascot"],
+  "includeMemoryClasses": ["identity", "public"],
+  "localCache": {
+    "required": true,
+    "suggestedTtlSeconds": 86400,
+    "items": ["identity", "mascot prompt", "redacted presence digest", "public activity links"]
+  },
+  "asyncWrites": []
+}

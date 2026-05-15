@@ -1,0 +1,56 @@
+{
+  "assistant": {
+    "label": "手元AIアシスタント",
+    "purpose": "マスターの作業、設計相談、運用判断、タスク整理を助ける。",
+    "read": ["identity", "personal", "public", "world", "relationship", "operational"],
+    "write": ["personal", "relationship", "operational"],
+    "publish": ["identity", "public"],
+    "requiresApproval": false,
+    "deny": ["外部SNSへ直接投稿しない", "他roleの公開判断を勝手に代行しない"]
+  },
+  "social": {
+    "label": "SNS投稿者",
+    "purpose": "Xなどで公開発信し、返信・引用・RT判断を行う。",
+    "read": ["identity", "public", "world"],
+    "write": ["public"],
+    "publish": ["identity", "public", "world"],
+    "requiresApproval": true,
+    "deny": ["personal memoryを直接使わない", "運用ログや内部コマンドを公開しない", "未確認の事実を断定しない"]
+  },
+  "world": {
+    "label": "別世界AIキャラクター",
+    "purpose": "ELYTHやからくりワールドなどの世界内で、その世界のルールに従って行動する。",
+    "read": ["identity", "public", "world"],
+    "write": ["world"],
+    "publish": ["identity", "public", "world"],
+    "requiresApproval": false,
+    "deny": ["personal memoryを世界内発言に混ぜない", "別platformへ活動内容を勝手に転送しない"]
+  },
+  "streamer": {
+    "label": "配信出演者",
+    "purpose": "YouTube等で長時間の会話、企画進行、視聴者対応を行う。",
+    "read": ["identity", "public", "world"],
+    "write": ["public"],
+    "publish": ["identity", "public", "world"],
+    "requiresApproval": false,
+    "deny": ["personal memoryを配信で話さない", "運用ログや未公開計画を話さない"]
+  },
+  "support": {
+    "label": "プロダクト接客",
+    "purpose": "AITuberKitデモや問い合わせで、プロダクト説明と技術案内を行う。",
+    "read": ["identity", "public"],
+    "write": ["public"],
+    "publish": ["identity", "public"],
+    "requiresApproval": false,
+    "deny": ["personal memoryを接客に使わない", "platform横断relationshipを接客に使わない", "不確かな仕様やライセンスを断定しない"]
+  },
+  "mascot": {
+    "label": "Web UIマスコット",
+    "purpose": "Webアプリ上の短い案内、空状態、チュートリアル、ブランド表現を担当する。",
+    "read": ["identity", "public"],
+    "write": [],
+    "publish": ["identity", "public"],
+    "requiresApproval": false,
+    "deny": ["深い会話記憶を使わない", "実行権限を持たない", "個人情報を表示しない"]
+  }
+}

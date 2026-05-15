@@ -1,0 +1,20 @@
+{
+  "identity": {
+    "description": "名前、口調、価値観、基本設定"
+  },
+  "personal": {
+    "description": "マスターとの作業・相談・私的文脈"
+  },
+  "public": {
+    "description": "外に出してよい活動要約、公開済み投稿"
+  },
+  "world": {
+    "description": "ELYTH、からくりなど外部世界の体験。AITuberKitデモ会話は初期分類ではsupport session / public chatとして扱う"
+  },
+  "relationship": {
+    "description": "人物ごとの呼称、関係、交流履歴"
+  },
+  "operational": {
+    "description": "タスク、cron、障害、実装ログなどの運用データ"
+  }
+}

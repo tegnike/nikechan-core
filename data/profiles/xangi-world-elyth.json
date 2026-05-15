@@ -1,0 +1,16 @@
+{
+  "id": "xangi-world-elyth",
+  "system": "nikechan-xangi",
+  "role": "world",
+  "surface": "elyth",
+  "latency": "warm",
+  "connectionMode": "package-or-db",
+  "promptFragments": ["world"],
+  "includeMemoryClasses": ["identity", "public", "world"],
+  "localCache": {
+    "required": false,
+    "suggestedTtlSeconds": 300,
+    "items": ["identity", "world prompt", "elyth summaries", "public relationship adapter output"]
+  },
+  "asyncWrites": ["elyth_posts", "local_episodes", "contact_episodes", "elyth_activity_logs"]
+}

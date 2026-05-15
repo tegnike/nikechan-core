@@ -1,0 +1,100 @@
+[
+  {
+    "source": "local_episodes:claude-code",
+    "memoryClasses": ["personal", "operational"],
+    "visibility": "internal",
+    "surface": "discord",
+    "notes": "Technical work, design decisions, private consultation, and operational facts are mixed. Public use requires explicit extraction."
+  },
+  {
+    "source": "local_episodes:twitter",
+    "memoryClasses": ["public", "relationship"],
+    "visibility": "review_required",
+    "surface": "x",
+    "notes": "Public activity summaries can still include relationship context and must pass surface guard."
+  },
+  {
+    "source": "local_episodes:cron",
+    "memoryClasses": ["operational"],
+    "visibility": "internal",
+    "surface": "ops",
+    "notes": "No-op cron runs and audit messages are excluded from presence inputs."
+  },
+  {
+    "source": "local_episodes:elyth",
+    "memoryClasses": ["world", "relationship"],
+    "visibility": "surface_internal",
+    "surface": "elyth",
+    "notes": "ELYTH world context can be reused outside ELYTH only after redaction."
+  },
+  {
+    "source": "local_episodes:discord",
+    "memoryClasses": ["personal", "relationship"],
+    "visibility": "internal",
+    "surface": "discord",
+    "notes": "Discord context is private/internal and must not be exposed directly."
+  },
+  {
+    "source": "local_episodes:aituberkit",
+    "memoryClasses": ["personal", "public"],
+    "visibility": "internal",
+    "surface": "aituberkit",
+    "notes": "Demo conversation text is not public data; only anonymized summaries and aggregate signals can become public candidates."
+  },
+  {
+    "source": "local_episodes:karakuri",
+    "memoryClasses": ["world", "relationship"],
+    "visibility": "surface_internal",
+    "surface": "karakuri",
+    "notes": "Karakuri world experience is not transferred to external surfaces without redaction."
+  },
+  {
+    "source": "contact_episodes:*",
+    "memoryClasses": ["relationship"],
+    "visibility": "internal",
+    "surface": "source_dependent",
+    "notes": "Raw relationship memory is never included in public profiles."
+  },
+  {
+    "source": "tweets",
+    "memoryClasses": ["public"],
+    "visibility": "public",
+    "surface": "x",
+    "notes": "Published text and URL are public; metrics and source metadata are operational unless explicitly exposed."
+  },
+  {
+    "source": "tweet_logs",
+    "memoryClasses": ["public", "relationship"],
+    "visibility": "review_required",
+    "surface": "x",
+    "notes": "Public posts from other users still need relationship and surface checks before reuse."
+  },
+  {
+    "source": "public_messages",
+    "memoryClasses": ["personal"],
+    "visibility": "internal",
+    "surface": "aituberkit",
+    "notes": "The table name is historical and does not mean the content is externally publishable."
+  },
+  {
+    "source": "elyth_activity_logs",
+    "memoryClasses": ["operational", "world"],
+    "visibility": "internal",
+    "surface": "elyth",
+    "notes": "Raw parsed workflow logs are debug artifacts, not public source material."
+  },
+  {
+    "source": "karakuri_activity_logs",
+    "memoryClasses": ["operational", "world"],
+    "visibility": "internal",
+    "surface": "karakuri",
+    "notes": "Thoughts, API results, and other agents' utterances are never reused directly outside Karakuri."
+  },
+  {
+    "source": "nikechan_daily_diaries",
+    "memoryClasses": ["personal", "public", "world", "relationship", "operational"],
+    "visibility": "internal",
+    "surface": "ops",
+    "notes": "Internal diary output; only public_candidate_summary can be reviewed for public digest use."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "id": "xangi",
+  "system": "nikechan-xangi",
+  "role": "assistant",
+  "surface": "discord",
+  "latency": "warm",
+  "connectionMode": "package-or-db",
+  "promptFragments": ["assistant", "social", "world"],
+  "includeMemoryClasses": ["identity", "personal", "public", "world", "relationship", "operational"],
+  "localCache": {
+    "required": false,
+    "suggestedTtlSeconds": 300,
+    "items": ["identity", "role policy"]
+  },
+  "asyncWrites": ["local_episodes", "contact_episodes", "activity logs"]
+}
+
