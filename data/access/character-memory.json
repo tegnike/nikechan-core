@@ -34,5 +34,8 @@
   "notes": "Approved public community home channel only. Its ordinary Member role is the audience; @everyone cannot read this server. Do not infer approval for other Member-readable channels. Cross-surface routes are explicitly authorized by the master. Runtime checks audience and bot permissions on changes and every five minutes, expiring within ten minutes. Native Discord deletion retains archives. No private work logs or automatic identity verification.",
   "discordPublicAudienceRoleIds": [
     "1404689195150217218"
+  ],
+  "youtubeArchiveChannelIds": [
+    "UCj94TVhN0op8xZX9r-sTvSA"
   ]
 }
