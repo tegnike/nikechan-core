@@ -9,7 +9,7 @@
   "runtimeModes": {
     "discord-public": "shadow",
     "x-public": "shadow",
-    "youtube-live": "shadow"
+    "youtube-live": "live"
   },
   "routes": {
     "discord-public": {
@@ -24,7 +24,58 @@
         "twitter:public"
       ]
     },
-    "youtube-live": {}
+    "youtube-live": {
+      "youtube:UCj94TVhN0op8xZX9r-sTvSA:public": [
+        "discord:channel:1404689196442194053",
+        "discord:channel:1404689197599690842",
+        "discord:channel:1404689197599690843",
+        "discord:channel:1404689197599690844",
+        "discord:channel:1404689198547472385",
+        "discord:channel:1404689204746649600",
+        "discord:channel:1404689205371736171",
+        "discord:channel:1404689205946224713",
+        "discord:channel:1404724174890602496",
+        "discord:channel:1404725678393393152",
+        "discord:channel:1405539907375730690",
+        "discord:channel:1408786727916802171",
+        "discord:channel:1408930951026835597",
+        "discord:channel:1409057989230334042",
+        "discord:channel:1409167667654561913",
+        "discord:channel:1409792785740988456",
+        "discord:channel:1410271109357637684",
+        "discord:channel:1411588513710739506",
+        "discord:channel:1411632124678635610",
+        "discord:channel:1411990788421713961",
+        "discord:channel:1412193079401910333",
+        "discord:channel:1412673811278594118",
+        "discord:channel:1413663235135111239",
+        "discord:channel:1415696917106655322",
+        "discord:channel:1417140482529562664",
+        "discord:channel:1418616583152079060",
+        "discord:channel:1419031268418523186",
+        "discord:channel:1419248991304159262",
+        "discord:channel:1421457650855710791",
+        "discord:channel:1435186227107074089",
+        "discord:channel:1435972843853840384",
+        "discord:channel:1440771621664329828",
+        "discord:channel:1442180684738199724",
+        "discord:channel:1452811457925480580",
+        "discord:channel:1471084035487826072",
+        "discord:channel:1472218747614920878",
+        "discord:channel:1481186992288038932",
+        "discord:channel:1485014755034009764",
+        "discord:channel:1486009204874543254",
+        "discord:channel:1520384191353851984",
+        "discord:channel:1522558514877173820",
+        "discord:channel:1536260480165744650",
+        "discord:channel:1536266669419135029",
+        "discord:channel:1544645373199650906",
+        "discord:channel:1545445398183936010",
+        "discord:channel:1545892288041984100",
+        "twitter:public",
+        "youtube:UCj94TVhN0op8xZX9r-sTvSA:public"
+      ]
+    }
   },
   "excludedSources": [
     "local_episodes",
