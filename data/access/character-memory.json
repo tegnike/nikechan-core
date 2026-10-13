@@ -8,7 +8,8 @@
   "allowLegacyDiscordAuthor": true,
   "runtimeModes": {
     "discord-public": "shadow",
-    "x-public": "shadow"
+    "x-public": "shadow",
+    "youtube-live": "shadow"
   },
   "routes": {
     "discord-public": {
@@ -22,7 +23,8 @@
         "discord:channel:1404724174890602496",
         "twitter:public"
       ]
-    }
+    },
+    "youtube-live": {}
   },
   "excludedSources": [
     "local_episodes",
