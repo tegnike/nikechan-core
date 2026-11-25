@@ -55,6 +55,7 @@
   "twitterArchiveApproved": true,
   "allowLegacyDiscordAuthor": false,
   "discordAllPublicDestinations": true,
+  "discordAllReadableChannels": true,
   "runtimeModes": {
     "discord-public": "live",
     "x-public": "live",
