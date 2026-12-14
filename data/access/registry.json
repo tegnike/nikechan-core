@@ -3,7 +3,7 @@
     "profileId": "xangi-assistant",
     "readAllow": ["identity", "personal", "public", "world", "relationship", "operational"],
     "readDeny": ["secret"],
-    "writeAllow": ["local_episodes", "contact_episodes", "local_tasks", "local_notes", "activity_logs"],
+    "writeAllow": ["local_episodes", "contact_episodes", "local_notes", "activity_logs"],
     "guards": ["external-output-egress"]
   },
   {
